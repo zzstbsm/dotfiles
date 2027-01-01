@@ -64,6 +64,12 @@ end)
 hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(),   { mouse = true, description = "Drag window with mouse" })
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true, description = "Resize window with mouse" })
 
+hl.bind("SUPER + F", hl.dsp.window.fullscreen({
+    mode = "fullscreen",
+    action = "toggle",
+    layout_aware = false,
+}), { description = "Toggle fullscreen" })
+
 -------------------
 --- MULTIMEDIA KEYS
 -------------------
@@ -86,3 +92,17 @@ hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),   { locked = tr
 --- WMENU
 -------------------
 hl.bind(mainMod .. " + m", hl.dsp.exec_cmd("$HOME/.config/wmenu/custom-scripts/open-script-menu"), { description = "Open wmenu"})
+
+-------------------
+--- HyprCaptrure for screenshot and screen recording
+-------------------
+hl.bind("SUPER + SHIFT + s", hl.plugin.hyprcapture.open)
+hl.bind("SUPER + CTRL + s", hl.plugin.hyprcapture.open_editor)
+
+hl.bind("SUPER + SHIFT + w", function()
+    hl.plugin.hyprcapture.open("window")
+end)
+
+hl.bind("SUPER + SHIFT + f", function()
+    hl.plugin.hyprcapture.open("fullscreen")
+end)
